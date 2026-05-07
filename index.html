@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>出張区分ピンマップ編集システム</title>
+    <link rel="stylesheet" href="./styles.css?v=pin-hit-20260507" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">近畿二府四県 + 三重県</p>
+          <h1>出張区分ピンマップ編集システム</h1>
+        </div>
+        <div class="save-status" id="saveStatus">自動保存ON</div>
+      </header>
+
+      <main class="workspace">
+        <aside class="left-panel" aria-label="検索と色設定">
+          <label class="search-box">
+            <span aria-hidden="true">⌕</span>
+            <input id="searchInput" type="search" placeholder="市区町村・府県で検索" />
+          </label>
+
+          <section class="panel-section">
+            <h2>ピン色</h2>
+            <div id="colorControls"></div>
+          </section>
+
+          <section class="panel-section">
+            <h2>地点一覧</h2>
+            <div id="pointList" class="point-list"></div>
+          </section>
+        </aside>
+
+        <section class="map-stage" aria-label="近畿二府四県と三重県の地図">
+          <div class="map-actions">
+            <button type="button" id="zoomInButton" aria-label="拡大">+</button>
+            <button type="button" id="zoomOutButton" aria-label="縮小">−</button>
+            <button type="button" id="resetZoomButton">表示リセット</button>
+            <button type="button" id="pngButton">PNG保存</button>
+            <span>ボタンで拡大縮小</span>
+          </div>
+          <svg id="mapSvg" class="map-svg" role="img" aria-label="出張区分ピンマップ"></svg>
+
+          <div class="legend" id="legend"></div>
+
+          <section class="rules">
+            <h2>区分ルール</h2>
+            <p>大阪市役所を起点にした距離で判定します。</p>
+            <p><strong>80km未満</strong>: 該当なし</p>
+            <p><strong>80.0〜99.9km</strong>: ホテルのみ</p>
+            <p><strong>100km以上</strong>: ホテル+出張インセンティブ</p>
+          </section>
+        </section>
+
+        <aside class="right-panel" aria-label="選択中の地点編集">
+          <div id="editor"></div>
+        </aside>
+      </main>
+    </div>
+
+    <script src="./map-data.js?v=mie-20260507"></script>
+    <script src="./app.js?v=pin-select-fix-20260507"></script>
+  </body>
+</html>
