@@ -453,6 +453,7 @@ function downloadPng() {
   clone.setAttribute("width", "2400");
   clone.setAttribute("height", "1800");
   clone.setAttribute("viewBox", currentViewBox.join(" "));
+  clone.querySelectorAll(".pin-hit-area").forEach((element) => element.remove());
 
   const style = document.createElementNS(svgNs, "style");
   style.textContent = svgStyles();
